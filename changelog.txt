@@ -1,5 +1,14 @@
 *** EU VAT Number Changelog ***
 
+= 3.2.5 - 2026-12-15 =
+* Tweak - WordPress 7.2 Compatibility.
+* Tweak - WooCommerce 11.4 Compatibility.
+* Fix - Treat temporary HMRC VAT lookup failures as errors instead of invalid VAT numbers.
+* Fix - Reject malformed VAT number arrays during classic checkout instead of causing an error.
+* Fix - Block checkout preserves newly typed contact details and clears VAT exemptions when the VAT field is emptied during validation.
+* Tweak - Reword the taxes disabled notice.
+* Fix - Require a VAT number for B2B Store API checkouts in EU countries.
+
 = 3.2.4 - 2026-11-17 =
 * Fix - Block Checkout no longer freezes when the same VAT number is retyped quickly.
 * Tweak - WooCommerce 11.3 Compatibility.

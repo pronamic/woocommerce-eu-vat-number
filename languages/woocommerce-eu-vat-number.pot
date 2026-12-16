@@ -2,14 +2,14 @@
 # This file is distributed under the GNU General Public License v3.0.
 msgid ""
 msgstr ""
-"Project-Id-Version: WooCommerce EU VAT Number 3.2.4\n"
+"Project-Id-Version: WooCommerce EU VAT Number 3.2.5\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/target-repo\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-17T13:29:34+00:00\n"
+"POT-Creation-Date: 2026-12-15T14:01:30+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: woocommerce-eu-vat-number\n"
@@ -45,15 +45,15 @@ msgstr ""
 #: includes/class-wc-eu-vat-admin.php:480
 #: includes/class-wc-eu-vat-admin.php:498
 #: includes/class-wc-eu-vat-admin.php:505
-#: includes/class-wc-eu-vat-extend-store-endpoint.php:607
+#: includes/class-wc-eu-vat-extend-store-endpoint.php:635
 #: includes/class-wc-eu-vat-my-account.php:135
 #: includes/class-wc-eu-vat-my-account.php:154
 #: includes/class-wc-eu-vat-my-account.php:176
 #: includes/class-wc-eu-vat-my-account.php:248
 #: includes/class-wc-eu-vat-my-account.php:289
 #: includes/class-wc-eu-vat-number.php:273
-#: includes/class-wc-eu-vat-number.php:1503
-#: includes/class-wc-eu-vat-number.php:1523
+#: includes/class-wc-eu-vat-number.php:1518
+#: includes/class-wc-eu-vat-number.php:1538
 #: includes/class-wc-eu-vat-privacy.php:162
 #: includes/class-wc-eu-vat-report-ec-sales-list.php:218
 #: templates/my-account/my-vat-number.php:28
@@ -117,18 +117,18 @@ msgid "(self-declared)"
 msgstr ""
 
 #: includes/class-wc-eu-vat-admin.php:432
-#: includes/class-wc-eu-vat-extend-store-endpoint.php:609
+#: includes/class-wc-eu-vat-extend-store-endpoint.php:637
 #: includes/class-wc-eu-vat-my-account.php:242
-#: includes/class-wc-eu-vat-number.php:1505
-#: includes/class-wc-eu-vat-number.php:1524
+#: includes/class-wc-eu-vat-number.php:1520
+#: includes/class-wc-eu-vat-number.php:1539
 msgid "billing"
 msgstr ""
 
 #: includes/class-wc-eu-vat-admin.php:436
-#: includes/class-wc-eu-vat-extend-store-endpoint.php:609
+#: includes/class-wc-eu-vat-extend-store-endpoint.php:637
 #: includes/class-wc-eu-vat-my-account.php:242
-#: includes/class-wc-eu-vat-number.php:1505
-#: includes/class-wc-eu-vat-number.php:1524
+#: includes/class-wc-eu-vat-number.php:1520
+#: includes/class-wc-eu-vat-number.php:1539
 msgid "shipping"
 msgstr ""
 
@@ -185,29 +185,34 @@ msgstr ""
 msgid "Invalid VAT number."
 msgstr ""
 
+#: includes/class-wc-eu-vat-extend-store-endpoint.php:154
+#: build/frontend.js:3
+msgid "VAT number is required."
+msgstr ""
+
 #. translators: 1: IP address, 2: billing country.
 #. translators: 1: Ip Address.
-#: includes/class-wc-eu-vat-extend-store-endpoint.php:216
-#: includes/class-wc-eu-vat-number.php:1546
+#: includes/class-wc-eu-vat-extend-store-endpoint.php:222
+#: includes/class-wc-eu-vat-number.php:1561
 #, php-format
 msgid "Your IP Address (%1$s) does not match your billing country (%2$s). European VAT laws require your IP address to match your billing country when purchasing digital goods in the EU. Please confirm you are located within your billing country using the checkbox below."
 msgstr ""
 
-#: includes/class-wc-eu-vat-extend-store-endpoint.php:248
+#: includes/class-wc-eu-vat-extend-store-endpoint.php:254
 msgid "Location confirmation."
 msgstr ""
 
-#: includes/class-wc-eu-vat-extend-store-endpoint.php:253
+#: includes/class-wc-eu-vat-extend-store-endpoint.php:259
 msgid "VAT number."
 msgstr ""
 
-#: includes/class-wc-eu-vat-extend-store-endpoint.php:270
+#: includes/class-wc-eu-vat-extend-store-endpoint.php:276
 msgid "VAT Data"
 msgstr ""
 
 #. translators: 1: VAT number field label, 2: VAT Number, 3: Address type, 4: Country
-#: includes/class-wc-eu-vat-extend-store-endpoint.php:606
-#: includes/class-wc-eu-vat-number.php:1502
+#: includes/class-wc-eu-vat-extend-store-endpoint.php:634
+#: includes/class-wc-eu-vat-number.php:1517
 #, php-format
 msgid "You have entered an invalid %1$s (%2$s) for your %3$s country (%4$s)."
 msgstr ""
@@ -249,7 +254,8 @@ msgid "Company (optional)"
 msgstr ""
 
 #: includes/class-wc-eu-vat-number.php:533
-#: includes/class-wc-eu-vat-number.php:1332
+#: includes/class-wc-eu-vat-number.php:1340
+#: includes/class-wc-eu-vat-number.php:1469
 msgid "The VAT number format is incorrect."
 msgstr ""
 
@@ -264,97 +270,98 @@ msgid "You have entered an invalid country code for %1$s (%2$s) for your country
 msgstr ""
 
 #: includes/class-wc-eu-vat-number.php:575
-#: includes/class-wc-eu-vat-number.php:604
-#: includes/class-wc-eu-vat-number.php:654
-#: includes/class-wc-eu-vat-number.php:656
+#: includes/class-wc-eu-vat-number.php:608
+#: includes/class-wc-eu-vat-number.php:658
+#: includes/class-wc-eu-vat-number.php:660
+#: includes/class-wc-eu-vat-number.php:668
 #: includes/vies/class-vies-client.php:112
 msgid "Error communicating with the VAT validation server - please try again."
 msgstr ""
 
-#: includes/class-wc-eu-vat-number.php:629
+#: includes/class-wc-eu-vat-number.php:633
 msgid "The VAT validation service for this country is temporarily unavailable. Please try again later."
 msgstr ""
 
-#: includes/class-wc-eu-vat-number.php:639
+#: includes/class-wc-eu-vat-number.php:643
 msgid "The VAT validation service is temporarily unavailable due to high load. Please try again later."
 msgstr ""
 
-#: includes/class-wc-eu-vat-number.php:649
+#: includes/class-wc-eu-vat-number.php:653
 msgid "The VAT validation service timed out. Please try again later."
 msgstr ""
 
 #. translators: %1$s - regex pattern, $2$s - country code.
-#: includes/class-wc-eu-vat-number.php:730
+#: includes/class-wc-eu-vat-number.php:738
 #, php-format
 msgid "The regex pattern %1$s for the country code %2$s is invalid."
 msgstr ""
 
 #. translators: %s: VAT Number
-#: includes/class-wc-eu-vat-number.php:1190
+#: includes/class-wc-eu-vat-number.php:1198
 #, php-format
 msgid "VAT Number: %s"
 msgstr ""
 
-#: includes/class-wc-eu-vat-number.php:1313
+#: includes/class-wc-eu-vat-number.php:1321
 msgid "A valid two character country code is required at the start of the VAT number."
 msgstr ""
 
-#: includes/class-wc-eu-vat-number.php:1320
+#: includes/class-wc-eu-vat-number.php:1328
 msgid "The country code provided in the VAT Number is not supported."
 msgstr ""
 
 #. translators: 1: VAT number field label, 2: Address type, 3: Billing country
-#: includes/class-wc-eu-vat-number.php:1522
+#: includes/class-wc-eu-vat-number.php:1537
 #, php-format
 msgid "%1$s is a required field for your %2$s country (%3$s)."
 msgstr ""
 
-#: includes/class-wc-eu-vat-number.php:1564
+#: includes/class-wc-eu-vat-number.php:1579
 msgid "The script file could not be read or does not exist at the specified location. Please verify the file path and permissions."
 msgstr ""
 
 #. translators: %s: renewal order number.
-#: includes/class-wc-eu-vat-number.php:1794
+#: includes/class-wc-eu-vat-number.php:1809
 #, php-format
 msgid "VAT number updated from renewal order %s."
 msgstr ""
 
 #. translators: %s is the error message.
-#: includes/class-wc-eu-vat-number.php:1864
+#: includes/class-wc-eu-vat-number.php:1879
 #, php-format
 msgid "VAT validation skipped on this renewal order due to the error: %s"
 msgstr ""
 
 #. translators: %s is the VAT number.
-#: includes/class-wc-eu-vat-number.php:1885
+#: includes/class-wc-eu-vat-number.php:1900
 #, php-format
 msgid "VAT: %1$s validation successful. VAT was exempted for the renewal order due to the current \"Remove VAT for Businesses in Your Base Country\" setting."
 msgstr ""
 
 #. translators: %s is the VAT number.
-#: includes/class-wc-eu-vat-number.php:1892
+#: includes/class-wc-eu-vat-number.php:1907
 #, php-format
 msgid "VAT: %1$s validation successful. VAT was charged for the renewal order due to the current \"Remove VAT for Businesses in Your Base Country\" setting."
 msgstr ""
 
 #. translators: %s is the VAT number.
-#: includes/class-wc-eu-vat-number.php:1908
+#: includes/class-wc-eu-vat-number.php:1923
 #, php-format
 msgid "VAT: %1$s validation failed. VAT was charged to the renewal order due to the current \"Failed Validation Handling\" setting."
 msgstr ""
 
 #. translators: %s is the VAT number.
-#: includes/class-wc-eu-vat-number.php:1916
+#: includes/class-wc-eu-vat-number.php:1931
 #, php-format
 msgid "VAT: %1$s validation failed. VAT was not charged to the renewal order due to the current \"Failed Validation Handling\" setting."
 msgstr ""
 
-#: includes/class-wc-eu-vat-number.php:1946
+#: includes/class-wc-eu-vat-number.php:1961
 msgid "Subscription VAT exempt status updated and totals recalculated due to the VAT validation on the renewal order."
 msgstr ""
 
 #. translators: %s is the error message.
-#: includes/class-wc-eu-vat-number.php:1955
+#: includes/class-wc-eu-vat-number.php:1970
 #, php-format
 msgid "VAT validation failed for the renewal order due to the error: %s"
 msgstr ""
@@ -522,6 +529,10 @@ msgstr ""
 
 #: includes/class-wc-eu-vat-reports.php:140
 msgid "Non EU Sales"
+msgstr ""
+
+#: includes/class-wc-eu-vat-uk-number-api.php:83
+msgid "The UK VAT validation service returned an unexpected response."
 msgstr ""
 
 #: includes/class-wc-non-eu-sales-report.php:400
@@ -744,7 +755,7 @@ msgstr ""
 #. translators: %1$s: Settings link start %2$s: Link end
 #: woocommerce-eu-vat-number.php:263
 #, php-format
-msgid "The EU VAT Number extension functionality requires taxes be enabled on your store. To do so, go to %1$sWooCommerce > Settings%2$s, check the Enable tax rates and calculations checkbox, and click the Save changes button."
+msgid "The EU VAT Number extension functionality requires taxes be enabled on your store. To do so, go to %1$sWooCommerce > Settings%2$s, check the Enable tax rates and calculations checkbox, and save your changes."
 msgstr ""
 
 #: woocommerce-eu-vat-number.php:343
@@ -807,10 +818,6 @@ msgstr ""
 
 #: build/frontend.js:3
 msgid "VAT Details"
-msgstr ""
-
-#: build/frontend.js:3
-msgid "VAT number is required."
 msgstr ""
 
 #: build/frontend.js:3

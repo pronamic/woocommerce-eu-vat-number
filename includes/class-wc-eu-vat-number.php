@@ -594,12 +594,16 @@ class WC_EU_VAT_Number {
 			return WC_EU_VAT_Rate_Limiter::get_error();
 		}
 
-		$is_valid = false;
+		$is_valid           = false;
+		$hmrc_lookup_failed = false;
 		if ( in_array( $country, array( 'GB', 'IM' ), true ) ) {
 			// For United Kingdom (UK) (Isle of Man included) check VAT number with UK VAT Number API.
 			try {
 				$uk_vat_api = new WC_EU_VAT_UK_Number_API();
 				$is_valid   = $uk_vat_api->check_vat_number( $vat_number_formatted );
+			} catch ( UnexpectedValueException $e ) {
+				// HTTP failures previously reached the published validity filter.
+				$hmrc_lookup_failed = true;
 			} catch ( Exception $e ) {
 				return self::remember_failed_lookup( $failure_transient, new WP_Error( 'wc-eu-vat-api-error', __( 'Error communicating with the VAT validation server - please try again.', 'woocommerce-eu-vat-number' ) ) );
 			}
@@ -659,6 +663,10 @@ class WC_EU_VAT_Number {
 		}
 
 		$is_valid = self::filter_validity_result( $is_valid, $vat_number, $country );
+
+		if ( $hmrc_lookup_failed && ! $is_valid ) {
+			return self::remember_failed_lookup( $failure_transient, new WP_Error( 'wc-eu-vat-api-error', __( 'Error communicating with the VAT validation server - please try again.', 'woocommerce-eu-vat-number' ) ) );
+		}
 
 		set_transient( $transient_name, $is_valid ? 'yes' : 'no', DAY_IN_SECONDS );
 		return $is_valid;
@@ -1441,20 +1449,27 @@ class WC_EU_VAT_Number {
 		$fail_handler         = get_option( 'woocommerce_eu_vat_number_failure_handling', 'reject' );
 		$billing_country      = wc_clean( $data['billing_country'] );
 		$shipping_country     = wc_clean( ! empty( $data['shipping_country'] ) && ! empty( $data['ship_to_different_address'] ) ? $data['shipping_country'] : $data['billing_country'] );
-		$billing_vat_number   = wc_clean( $data['billing_vat_number'] );
+		$billing_vat_number   = wc_clean( $data['billing_vat_number'] ?? '' );
 		$billing_postcode     = wc_clean( $data['billing_postcode'] );
 		$shipping_postcode    = wc_clean( ( ! empty( $data['ship_to_different_address'] ) && isset( $data['shipping_postcode'] ) ) ? $data['shipping_postcode'] : $data['billing_postcode'] );
 		$ship_to_different    = ! empty( $data['ship_to_different_address'] ) ? true : false;
 
 		// If using shipping country, use shipping VAT number.
 		if ( ! empty( $data['shipping_country'] ) && $use_shipping_country && $ship_to_different ) {
-			$billing_vat_number = wc_clean( $data['shipping_vat_number'] );
+			$billing_vat_number = wc_clean( $data['shipping_vat_number'] ?? '' );
 		}
 		$vat_country = $billing_country;
 		$postcode    = $billing_postcode;
 		if ( $use_shipping_country && $ship_to_different ) {
 			$vat_country = $shipping_country;
 			$postcode    = $shipping_postcode;
+		}
+
+		if ( in_array( $vat_country, self::get_eu_countries(), true ) && ! is_scalar( $billing_vat_number ) ) {
+			wc_add_notice( __( 'The VAT number format is incorrect.', 'woocommerce-eu-vat-number' ), 'error', wc_eu_vat_notice_data() );
+			WC()->session->set( 'vat_number', null );
+			WC()->customer->set_is_vat_exempt( false );
+			return;
 		}
 
 		if ( $doing_checkout ) {

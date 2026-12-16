@@ -149,6 +149,12 @@ class WC_EU_VAT_Extend_Store_Endpoint {
 		}
 
 		if ( ! $vat_number ) {
+			if ( 'yes' === get_option( 'woocommerce_eu_vat_number_b2b', 'no' ) ) {
+				wc_eu_vat_clear_tagged_error_notices_from_session();
+				wc_add_notice( __( 'VAT number is required.', 'woocommerce-eu-vat-number' ), 'error', wc_eu_vat_notice_data() );
+				return;
+			}
+
 			$this->maybe_require_location_confirmation( $billing_country, $ip_country, $location_confirmation, false );
 			return;
 		}
@@ -307,8 +313,30 @@ class WC_EU_VAT_Extend_Store_Endpoint {
 				'is_required'            => get_option( 'woocommerce_eu_vat_number_b2b', 'no' ),
 				'accept_if_invalid'      => 'reject' !== get_option( 'woocommerce_eu_vat_number_failure_handling', 'reject' ),
 				'cart_has_digital_goods' => WC_EU_VAT_Number::cart_has_digital_goods(),
+				'needs_reset'            => $this->has_vat_state_to_reset(),
 			),
 		);
+	}
+
+	/**
+	 * Whether an empty VAT number submitted through `set_cart_data()` would change anything.
+	 *
+	 * The block checkout clears leftover VAT state when it loads with an empty VAT field.
+	 * That request's cart response can overwrite an address the customer is already typing,
+	 * so the client only sends it when this reports there is state to clear.
+	 *
+	 * @since 3.2.5
+	 * @return bool
+	 */
+	private function has_vat_state_to_reset() {
+		// Without a session or customer there is nothing to inspect; keep the reset.
+		if ( ! function_exists( 'WC' ) || ! WC()->session || ! WC()->customer ) {
+			return true;
+		}
+
+		return ! empty( WC()->session->get( 'vat_number' ) )
+			|| null !== WC()->session->get( 'wc_eu_vat_used_shipping_country', null )
+			|| (bool) WC()->customer->get_is_vat_exempt();
 	}
 
 	/**

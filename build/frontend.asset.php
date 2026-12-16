@@ -1,1 +1,1 @@
-<?php return array('dependencies' => array('react', 'wc-blocks-checkout', 'wc-blocks-checkout-events', 'wc-settings', 'wc-types', 'wp-components', 'wp-compose', 'wp-data', 'wp-element', 'wp-html-entities', 'wp-i18n'), 'version' => '641772bffc4342f74baa');
+<?php return array('dependencies' => array('react', 'wc-blocks-checkout', 'wc-blocks-checkout-events', 'wc-settings', 'wc-types', 'wp-components', 'wp-compose', 'wp-data', 'wp-element', 'wp-html-entities', 'wp-i18n'), 'version' => '6768b0d372d3af44d54b');

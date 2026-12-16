@@ -34,8 +34,9 @@ class WC_EU_VAT_UK_Number_API {
 	 *
 	 * @param string $vat_number UK VAT Number to be validate.
 	 *
-	 * @return array|WP_Error A WordPress HTTP response.
-	 * @throws Exception When remote request fails.
+	 * @return bool Whether HMRC confirmed the VAT number. False when HMRC could not find it.
+	 * @throws Exception When the remote request fails.
+	 * @throws UnexpectedValueException When HMRC returns an unusable response.
 	 */
 	public function check_vat_number( $vat_number ) {
 		if ( empty( $vat_number ) ) {
@@ -68,14 +69,17 @@ class WC_EU_VAT_UK_Number_API {
 			throw new Exception( esc_html( $response->get_error_message() ) );
 		}
 
-		// Check if VAT number is valid.
 		$response_code = wp_remote_retrieve_response_code( $response );
-		if ( 200 === $response_code ) {
-			$results = json_decode( wp_remote_retrieve_body( $response ), true );
-			if ( isset( $results['target'] ) && isset( $results['target']['vatNumber'] ) ) {
-				return true;
-			}
+		$results       = json_decode( wp_remote_retrieve_body( $response ), true );
+
+		if ( 404 === $response_code && 'NOT_FOUND' === ( $results['code'] ?? null ) ) {
+			return false;
 		}
-		return false;
+
+		if ( 200 === $response_code && ( $results['target']['vatNumber'] ?? null ) === (string) $vat_number ) {
+			return true;
+		}
+
+		throw new UnexpectedValueException( esc_html__( 'The UK VAT validation service returned an unexpected response.', 'woocommerce-eu-vat-number' ) );
 	}
 }
